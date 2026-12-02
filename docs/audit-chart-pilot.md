@@ -1,6 +1,6 @@
 # Education spending presentation pilot
 
-**Status: awaiting approval of audience and format.** This is a proposal only. Do not render a new figure or change the report until the project owner chooses an option.
+**Status: public README option selected.** This document retains the design decision and alternatives. The public chart is linked in the [report](../README.md#education-spending-per-resident); other formats were not requested.
 
 ## Question and evidence
 
@@ -21,4 +21,4 @@ Alberta cautions that historical figures are not strictly comparable because of 
 - Keep labels readable at normal README width and on a narrow screen. Use accessible contrast, do not rely on colour alone, and add concise alt text plus a link to the exact values and sources.
 - Review the rendered chart at its intended size for clipping, legibility, and a clear, non-misleading scale. Run the documented tests and offline build in a temporary output directory. Confirm no unrelated data or figures changed.
 
-**Decision needed:** choose the audience and option. If the goal is a public README, choose option 1 and keep the source table one click away.
+**Selected:** option 1, for public README readers. Keep the exact source table one click away.

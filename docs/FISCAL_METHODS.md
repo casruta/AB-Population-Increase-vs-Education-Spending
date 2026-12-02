@@ -14,9 +14,9 @@ For a fiscal year beginning in April, use the mean of the April, July, October a
 ```text
 current CAD per resident = expense in CAD / four-quarter mean population
 2025 CAD per resident = current CAD per resident × (172.2 / fiscal-year mean CPI)
-chart index = 100 × CAD per resident / same series’ CAD per resident in 2018–19
+retained CSV index = 100 × CAD per resident / same series’ CAD per resident in 2018–19
 ```
 
-The CPI value 172.2 is the Alberta [calendar-2025 annual average](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501), not the chart’s index baseline. The chart indexes each series separately. The README’s per-pupil measures instead use matched pupil counts and September–August CPI; allocations and actual expenses also remain separate.
+The CPI value 172.2 is the Alberta [calendar-2025 annual average](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501), not the reference for the CSV’s index. The public README chart shows the provincial series in 2025 dollars per resident, not as an index. The CSV retains separate indices, each with 2018–19 set to 100. The README’s per-pupil measures instead use matched pupil counts and September–August CPI; allocations and actual expenses also remain separate.
 
 Rebuild from the [retained fiscal inputs](../data/latest/fiscal_expense_actuals.csv) using the commands in [Sources and reproduction](../README.md#sources-and-reproduction). The [output CSV](../budget_data/education_per_resident.csv) retains the denominators, CPI means, status and indexed results. The [headline evidence record](research/headline_evidence.json) records the baseline and latest inputs and calculation.
