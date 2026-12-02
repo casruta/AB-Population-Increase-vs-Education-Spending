@@ -96,8 +96,8 @@ z
    <g id="patch_4">
     <path d="M 226.3464 241.776 
 L 289.2456 241.776 
-L 289.2456 117.606922 
-L 226.3464 117.606922 
+L 289.2456 117.609554 
+L 226.3464 117.609554 
 z
 " clip-path="url(#pf45249833b)" style="fill: #007f86"/>
    </g>
@@ -110,7 +110,7 @@ L 330.372 241.776
     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17324d" x="136.836" y="122.96118" transform="rotate(-0 136.836 122.96118)">$10,309</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17324d" x="257.796" y="114.356066" transform="rotate(-0 257.796 114.356066)">$11,077</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17324d" x="257.796" y="114.358698" transform="rotate(-0 257.796 114.358698)">$11,077</text>
    </g>
    <g id="text_8">
     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17324d" x="64.26" y="76.048" transform="rotate(-0 64.26 76.048)">Dollars of the day</text>
@@ -185,8 +185,8 @@ z
    <g id="patch_8">
     <path d="M 625.5144 241.776 
 L 688.4136 241.776 
-L 688.4136 120.068864 
-L 625.5144 120.068864 
+L 688.4136 120.071444 
+L 625.5144 120.071444 
 z
 " clip-path="url(#pdbd344525d)" style="fill: #007f86"/>
    </g>
@@ -199,7 +199,7 @@ L 729.54 241.776
     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17324d" x="536.004" y="122.218221" transform="rotate(-0 536.004 122.218221)">$10,375</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17324d" x="656.964" y="116.818009" transform="rotate(-0 656.964 116.818009)">$10,857</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17324d" x="656.964" y="116.820589" transform="rotate(-0 656.964 116.820589)">$10,857</text>
    </g>
    <g id="text_16">
     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17324d" x="463.428" y="76.048" transform="rotate(-0 463.428 76.048)">2025 dollars (inflation adjusted)</text>

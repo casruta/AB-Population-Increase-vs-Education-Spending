@@ -111,8 +111,8 @@ def build_extended_report(destination):
     fig.text(.03,.23,f"Latest reconstructed actual level (2024–25, 83 authorities): ${float(actual['real2025_expenses_per_student']):,.0f} per student",fontsize=11,weight='bold')
     fig.text(.03,.18,'Actuals include accounting restatements and Valhalla’s qualified audit; this is not a harmonized resource trend.',fontsize=10)
     fig.text(.03,.125,'Expenses exclude amortization and include all authority funding sources. Allocations are provincial funding.',fontsize=10,color=GRAY)
-    fig.text(.03,.065,'Public, separate, francophone and charter authorities; ECS included; Lloydminster excluded.\n2025–26 source count is preliminary and labelled “as of December 2025”.',fontsize=10,color=GRAY)
-    fig.text(.03,.025,'Sources: Alberta authority statements and allocations; Statistics Canada school-year CPI. Verified 5 October 2026.',fontsize=10,color=GRAY)
+    fig.text(.03,.065,'Public, separate, francophone and charter authorities; ECS included; Lloydminster excluded.\n2025–26 enrolment is preliminary (Alberta authority workbook posted 16 October 2026).',fontsize=10,color=GRAY)
+    fig.text(.03,.025,'Sources: Alberta authority statements and allocations; Statistics Canada school-year CPI.',fontsize=10,color=GRAY)
     save(fig,'funding_and_actuals')
     trend=reviewed['migration']['age_5_17_trend']
     fig = Figure(figsize=(9.8,5.8)); ax=fig.subplots()
