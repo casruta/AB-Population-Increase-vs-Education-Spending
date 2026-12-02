@@ -19,6 +19,11 @@
 
 - Check that affected figures agree across the report, charts, and CSVs. In the change summary, cite the official sources, report the verified results, and state what could not be verified.
 
+## Presentation approval
+
+- Follow the [government-data analysis harness](docs/data-analysis-harness.md). Before creating or materially redesigning a chart, table, or other presentation, identify the intended audience and what the data supports. Propose viable formats, recommend one with a reason, and wait for the user's choice unless the audience and format are already specified.
+- Continue evidence review while waiting, but do not render the proposed output. Keep project-specific data paths, methods, and commands here and in the README; the shared guide should work in other repositories.
+
 ## Bounded fix-and-test loop
 
 - After an authorized edit, run the relevant checks. If a check fails, read the failure and fix only the smallest issue that is within scope and supported by verified evidence. For example, correct a prose typo only after confirming the figure against the evidence record and the chart calculation.
