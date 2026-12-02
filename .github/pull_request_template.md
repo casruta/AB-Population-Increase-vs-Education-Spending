@@ -11,6 +11,8 @@ If no figures changed, write “Not applicable.” Otherwise, for each changed f
 - [ ] Show the inputs and calculation for any derived value. Flag an unresolved discrepancy or missing source instead of guessing or publishing an unverified figure.
 - [ ] Verify that the report, charts, and CSVs agree where the figure appears.
 
+- [ ] For changes to source values or methodology, record human verification against the original official publication before merging.
+
 ## Validation
 
 - List the checks run, their results, and anything not verified.
