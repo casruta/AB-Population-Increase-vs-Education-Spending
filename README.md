@@ -52,6 +52,10 @@ python -m unittest discover -v
 python generate_all_charts.py --output-dir validation-output
 ```
 
+## Contributor workflow
+
+Read [AGENTS.md](AGENTS.md) before editing. It sets the project’s sourcing and verification rules: use only official Government of Canada and Government of Alberta data sources, reproduce calculations, and flag figures you cannot verify rather than guessing. For changes to data, calculations, or charts, run the commands above and check that the affected figures agree across the report, charts, and CSVs.
+
 [accounts]: https://open.alberta.ca/dataset/7714457c-7527-443a-a7db-dd8c1c8ead86/resource/3d001693-e3c4-47ac-824c-604440df2eb0/download/goa-annual-report-2025-2026.pdf#page=14
 [operations]: https://open.alberta.ca/dataset/7714457c-7527-443a-a7db-dd8c1c8ead86/resource/3d001693-e3c4-47ac-824c-604440df2eb0/download/goa-annual-report-2025-2026.pdf#page=28
 [statcan-finance]: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010000501
