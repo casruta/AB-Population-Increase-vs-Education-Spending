@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from fiscal_charts import _complete_average, load_fiscal_expenses, load_population_components
+from fiscal_charts import _complete_average, _spending_figure, load_fiscal_expenses, load_population_components
 from report_analysis import ROOT
 
 
@@ -28,6 +28,16 @@ class FiscalChartTests(unittest.TestCase):
             with self.subTest(measure=measure):
                 self.assertEqual(early[measure], 100)
                 self.assertAlmostEqual(recent[measure], expected)
+
+    def test_public_chart_uses_reported_real_dollars_only(self):
+        fiscal = load_fiscal_expenses()
+        fig = _spending_figure(fiscal)
+        ax = fig.axes[0]
+        self.assertEqual(len(ax.lines), 1)
+        self.assertEqual(list(ax.lines[0].get_xdata()), list(fiscal.year))
+        self.assertEqual(list(ax.lines[0].get_ydata()), list(fiscal.education_2025_dollars_per_resident))
+        self.assertEqual([label.get_text() for label in ax.texts], ["$4,209", "$3,597"])
+        self.assertIn("14.6% below 2018–19", [label.get_text() for label in fig.texts])
 
     def assert_real_spending_headline(self, markdown, index_change):
         summary = markdown.partition("## Executive summary\n")[2].partition("\n## ")[0]

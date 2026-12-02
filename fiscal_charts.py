@@ -4,7 +4,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
-from matplotlib.ticker import StrMethodFormatter
+from matplotlib.ticker import MultipleLocator, StrMethodFormatter
 import pandas as pd
 
 from report_analysis import GRAY, NAVY, REPORT_STYLE, ROOT
@@ -114,40 +114,47 @@ def _figure(title, subtitle):
     return fig, ax
 
 
-def _spending_chart(fiscal, target):
-    fig, ax = _figure(
-        "Education spending per Alberta resident",
-        "Index of dollars per resident (2018–19 = 100)",
+def _spending_figure(fiscal):
+    values = fiscal["education_2025_dollars_per_resident"]
+    years = fiscal["year"]
+    change = 100 * (values.iloc[-1] / values.iloc[0] - 1)
+    direction = "below" if change < 0 else "above"
+    comparison = (
+        f"{abs(change):.1f}% {direction} {fiscal.period.iloc[0]}"
+        if change else f"Unchanged from {fiscal.period.iloc[0]}"
     )
-    fig.subplots_adjust(left=.085, right=.735, top=.792, bottom=.206)
-    ax.axhline(100, color="#A2ABB5", linewidth=1.3)
-    series = [
-        ("education_nominal_index", NAVY, "o", "All education\nCurrent dollars"),
-        ("education_2025_dollars_index", "#006C72", "s", "All education\nAfter inflation"),
-        ("primary_secondary_2025_dollars_index", "#A34722", "^", "K–12\nAfter inflation"),
-    ]
-    for column, color, marker, label in series:
-        values = fiscal[column]
-        is_preliminary = column.startswith("primary_secondary") and fiscal.primary_secondary_status.iloc[-1] == "preliminary"
-        displayed = fiscal.iloc[:-1] if is_preliminary else fiscal
-        ax.plot(displayed.year, displayed[column], color=color, marker=marker, linewidth=2.8, markersize=5.2)
-        if is_preliminary:
-            ax.plot(
-                fiscal.year.iloc[-2:], values.iloc[-2:], color=color, linestyle="--", linewidth=2.5,
-                marker=marker, markevery=[1], markerfacecolor="white", markersize=6.7, markeredgewidth=1.8,
-            )
-        latest = values.iloc[-1]
-        percentage = f"{latest - 100:+.1f}%".replace("-", "−")
-        ax.text(fiscal.year.iloc[-1] + .26, latest, f"{percentage}  {label}", va="center",
-                fontsize=11.2, color=color, weight="bold", linespacing=1.15, clip_on=False)
+    fig, ax = _figure(
+        "Alberta education spending per resident",
+        "Provincial expenses for schools and post-secondary, in 2025 dollars",
+    )
+    fig.subplots_adjust(left=.105, right=.96, top=.74, bottom=.205)
+    colour = "#006C72"
+    ax.plot(years, values, color=colour, marker="o", linewidth=3.0, markersize=6,
+            markeredgecolor="white", markeredgewidth=1.1, zorder=3)
+    ax.margins(x=.060, y=.23)
+    ax.set_xticks(years, fiscal.period, fontsize=11)
+    ax.yaxis.set_major_locator(MultipleLocator(250))
+    ax.yaxis.set_major_formatter(StrMethodFormatter("${x:,.0f}"))
 
-    ax.set_xticks(fiscal.year, fiscal.period)
-    ax.set_xlim(fiscal.year.iloc[0] - .24, fiscal.year.iloc[-1] + .18)
-    ax.set_ylim(75, 110)
-    ax.set_yticks([80, 90, 100, 110])
-    fig.text(.045, .086, "All education covers schools and post-secondary in Alberta’s annual report.", fontsize=10.2, color=GRAY)
-    fig.text(.045, .043, "K–12 uses Statistics Canada’s primary and secondary series. Reference year 2025 is preliminary.", fontsize=10.2, color=GRAY)
+    for position, alignment in ((0, "left"), (-1, "right")):
+        ax.annotate(
+            f"${values.iloc[position]:,.0f}",
+            (years.iloc[position], values.iloc[position]),
+            xytext=(0, 11), textcoords="offset points", ha=alignment,
+            color=NAVY, fontsize=14, fontweight="bold",
+        )
+    fig.text(.96, .772, comparison, ha="right", fontsize=13, color=colour, fontweight="bold")
+    fig.text(.105, .091, "Sources: Alberta annual report; Statistics Canada population and CPI.",
+             fontsize=11, color=GRAY)
+    fig.text(.105, .047, "Accounting changes limit comparisons across years. Figures are per resident, not per student.",
+             fontsize=11, color=GRAY)
+    return fig
+
+
+def _spending_chart(fiscal, target):
+    fig = _spending_figure(fiscal)
     fig.savefig(target, dpi=160)
+    fig.savefig(Path(target).with_suffix(".svg"), metadata={"Date": None})
 
 
 def _population_chart(rows, target):
