@@ -7,8 +7,29 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import MultipleLocator, StrMethodFormatter
 import pandas as pd
 
-from report_analysis import GRAY, NAVY, REPORT_STYLE, ROOT
+from report_analysis import REPORT_STYLE, ROOT
 
+
+# Shared theme for the figures embedded in the public GitHub README.
+CHART_BG = "#0d1117"
+CHART_TEXT = "#e6edf3"
+CHART_MUTED = "#aebbc8"
+CHART_GRID = "#30363d"
+CHART_TEAL = "#5ad9c8"
+CHART_BLUE = "#79b8ff"
+CHART_GOLD = "#f2cc60"
+GITHUB_CHART_STYLE = {
+    **REPORT_STYLE,
+    "figure.facecolor": CHART_BG,
+    "axes.facecolor": CHART_BG,
+    "savefig.facecolor": CHART_BG,
+    "axes.edgecolor": CHART_GRID,
+    "axes.labelcolor": CHART_TEXT,
+    "text.color": CHART_TEXT,
+    "xtick.color": CHART_MUTED,
+    "ytick.color": CHART_MUTED,
+    "legend.labelcolor": CHART_TEXT,
+}
 
 CPI_2025 = 172.2
 MIGRATION_COMPONENTS = [
@@ -104,13 +125,17 @@ def load_population_components(root=ROOT):
 
 
 def _figure(title, subtitle):
-    fig = Figure(figsize=(10, 4.85))
-    fig.text(.045, .92, title, fontsize=22, weight="bold")
-    fig.text(.045, .855, subtitle, fontsize=12.5, color=GRAY)
+    fig = Figure(figsize=(10, 4.85), facecolor=CHART_BG)
+    fig.text(.045, .92, title, fontsize=22, weight="bold", color=CHART_TEXT)
+    fig.text(.045, .855, subtitle, fontsize=12.5, color=CHART_MUTED)
     ax = fig.subplots()
-    ax.grid(axis="y", color="#DFE6EB", linewidth=.85)
+    ax.set_facecolor(CHART_BG)
+    ax.grid(axis="y", color=CHART_GRID, linewidth=.85)
     ax.set_axisbelow(True)
-    ax.tick_params(axis="both", length=0, labelsize=11, pad=8)
+    ax.tick_params(axis="both", length=0, labelsize=11.5, pad=8, labelcolor=CHART_MUTED)
+    for side in ("left", "right", "top"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(CHART_GRID)
     return fig, ax
 
 
@@ -128,11 +153,11 @@ def _spending_figure(fiscal):
         "Provincial expenses for schools and post-secondary, in 2025 dollars",
     )
     fig.subplots_adjust(left=.105, right=.96, top=.74, bottom=.205)
-    colour = "#006C72"
+    colour = CHART_TEAL
     ax.plot(years, values, color=colour, marker="o", linewidth=3.0, markersize=6,
-            markeredgecolor="white", markeredgewidth=1.1, zorder=3)
+            markeredgecolor=CHART_BG, markeredgewidth=1.1, zorder=3)
     ax.margins(x=.060, y=.23)
-    ax.set_xticks(years, fiscal.period, fontsize=11)
+    ax.set_xticks(years, fiscal.period, fontsize=11.5)
     ax.yaxis.set_major_locator(MultipleLocator(250))
     ax.yaxis.set_major_formatter(StrMethodFormatter("${x:,.0f}"))
 
@@ -141,35 +166,35 @@ def _spending_figure(fiscal):
             f"${values.iloc[position]:,.0f}",
             (years.iloc[position], values.iloc[position]),
             xytext=(0, 11), textcoords="offset points", ha=alignment,
-            color=NAVY, fontsize=14, fontweight="bold",
+            color=CHART_TEXT, fontsize=14, fontweight="bold",
         )
     fig.text(.96, .772, comparison, ha="right", fontsize=13, color=colour, fontweight="bold")
     fig.text(.105, .091, "Sources: Alberta annual report; Statistics Canada population and CPI.",
-             fontsize=11, color=GRAY)
+             fontsize=11, color=CHART_MUTED)
     fig.text(.105, .047, "Accounting changes limit comparisons across years. Figures are per resident, not per student.",
-             fontsize=11, color=GRAY)
+             fontsize=11, color=CHART_MUTED)
     return fig
 
 
 def _spending_chart(fiscal, target):
     fig = _spending_figure(fiscal)
-    fig.savefig(target, dpi=160)
-    fig.savefig(Path(target).with_suffix(".svg"), metadata={"Date": None})
+    fig.savefig(target, dpi=160, facecolor=CHART_BG)
+    fig.savefig(Path(target).with_suffix(".svg"), metadata={"Date": None}, facecolor=CHART_BG)
 
 
-def _population_chart(rows, target):
+def _population_figure(rows):
     fig, ax = _figure(
         "Alberta’s population growth slowed after 2023–24",
         "Change in residents by component, July through June",
     )
-    fig.subplots_adjust(left=.11, right=.965, top=.72, bottom=.183)
+    fig.subplots_adjust(left=.105, right=.96, top=.70, bottom=.205)
     x = range(len(rows))
     bottom = pd.Series(0, index=rows.index)
     labels = ["Net international migration", "Net interprovincial migration", "Births minus deaths"]
-    colors = ["#00737A", "#415993", "#D6A348"]
-    for column, label, color, hatch in zip(MIGRATION_COMPONENTS, labels, colors, ["", "//", ""]):
+    colors = [CHART_TEAL, CHART_BLUE, CHART_GOLD]
+    for column, label, color, hatch in zip(MIGRATION_COMPONENTS, labels, colors, ["", "///", ".."]):
         ax.bar(x, rows[column], bottom=bottom, label=label, width=.57,
-               color=color, edgecolor="white", linewidth=.65, hatch=hatch)
+               color=color, edgecolor=CHART_BG, linewidth=.8, hatch=hatch)
         bottom += rows[column]
     for position, total in enumerate(rows["Population growth"]):
         ax.text(position, total + 4200, f"{total:,}", ha="center", va="bottom", fontsize=12, weight="bold")
@@ -180,12 +205,18 @@ def _population_chart(rows, target):
     ax.set_ylim(0, 240000)
     ax.set_yticks([0, 50000, 100000, 150000, 200000])
     ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
-    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.035), ncols=3, frameon=False, fontsize=11.2)
-    fig.text(.045, .051, "* Preliminary for 2025–26. Statistics Canada, September 2026 population estimates.", fontsize=10.2, color=GRAY)
-    fig.savefig(target, dpi=160)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.038), ncols=3, frameon=False,
+              fontsize=11.2, labelcolor=CHART_TEXT)
+    fig.text(.105, .075, "* Preliminary for 2025–26. Statistics Canada, September 2026 population estimates.",
+             fontsize=11, color=CHART_MUTED)
+    return fig
 
 
-@plt.rc_context(REPORT_STYLE)
+def _population_chart(rows, target):
+    _population_figure(rows).savefig(target, dpi=160, facecolor=CHART_BG)
+
+
+@plt.rc_context(GITHUB_CHART_STYLE)
 def build_fiscal_charts(destination):
     fiscal = load_fiscal_expenses()
     migration = load_population_components()
