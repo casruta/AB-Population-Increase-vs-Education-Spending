@@ -1,10 +1,12 @@
 """Regression checks for the figures in the population and spending README."""
 
+import re
 import unittest
 
 import pandas as pd
 
 from fiscal_charts import _complete_average, load_fiscal_expenses, load_population_components
+from report_analysis import ROOT
 
 
 class FiscalChartTests(unittest.TestCase):
@@ -24,6 +26,31 @@ class FiscalChartTests(unittest.TestCase):
             with self.subTest(measure=measure):
                 self.assertEqual(early[measure], 100)
                 self.assertAlmostEqual(recent[measure], expected)
+
+    def assert_real_spending_headline(self, markdown, index_change):
+        summary = markdown.partition("## Executive summary\n")[2].partition("\n## ")[0]
+        matches = re.findall(r"(\d+\.\d% (?:more|less)) after inflation\*\*", summary)
+        self.assertEqual(
+            len(matches), 1, "Expected one real spending-per-resident claim in the README executive summary"
+        )
+        direction = "less" if index_change < 0 else "more"
+        expected = f"{abs(index_change):.1f}% {direction}"
+        actual = matches[0]
+        self.assertEqual(
+            actual, expected,
+            f"README real spending per resident: expected {expected}, found {actual}",
+        )
+
+    def test_readme_real_spending_headline_matches_chart_data(self):
+        fiscal = load_fiscal_expenses()
+        index_change = fiscal.education_2025_dollars_index.iloc[-1] - fiscal.education_2025_dollars_index.iloc[0]
+        markdown = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assert_real_spending_headline(markdown, index_change)
+
+    def test_readme_real_spending_headline_rejects_wrong_rounding(self):
+        markdown = "## Executive summary\nPer resident, that was **4.7% more in current dollars and 14.7% less after inflation**.\n"
+        with self.assertRaisesRegex(AssertionError, r"expected 14\.6% less, found 14\.7% less"):
+            self.assert_real_spending_headline(markdown, -14.5517437003)
 
     def test_missing_month_cannot_be_averaged(self):
         values = pd.Series({"2025-04": 172.1})
