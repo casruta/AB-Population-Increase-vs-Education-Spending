@@ -19,4 +19,6 @@ jobs:
       - name: Validate reviewed evidence and rejection gates
         run: python docs/research/validate_extended_evidence.py
       - name: Build publication offline
-        run: python generate_all_charts.py --output-dir validation-output
+        run: python generate_all_charts.py --output-dir "$RUNNER_TEMP/publication"
+      - name: Compare published fiscal outputs with the offline build
+        run: python check_fiscal_publication.py "$RUNNER_TEMP/publication"
