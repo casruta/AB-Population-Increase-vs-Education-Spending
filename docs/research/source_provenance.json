@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "scope_note": "Retained publications and normalized inputs at the publication baseline. Review cases do not replace them. SHA-256 refers to the listed retained file, or to the official download if no local copy is listed. Null means unrecorded; it is not a comparison wildcard.",
+  "retained": [
+    {
+      "series": "education_expense",
+      "period": "2018-19",
+      "value": 14848,
+      "unit": "CAD millions",
+      "status": "actual",
+      "source": {
+        "publisher": "Government of Alberta",
+        "url": "https://open.alberta.ca/dataset/7714457c-7527-443a-a7db-dd8c1c8ead86/resource/3d001693-e3c4-47ac-824c-604440df2eb0/download/goa-annual-report-2025-2026.pdf#page=14",
+        "locator": "Historical Fiscal Summary, basic and advanced education row; printed p. 12 (PDF p. 14), 2018-19 actual column. Audit cross-check for 2025-26: Consolidated Statement of Operations, printed p. 26 (PDF p. 28).",
+        "date": "2026-10-16",
+        "date_kind": "release",
+        "sha256": null,
+        "retained_path": null
+      }
+    },
+    {
+      "series": "education_expense",
+      "period": "2025-26",
+      "value": 18200,
+      "unit": "CAD millions",
+      "status": "actual",
+      "source": {
+        "publisher": "Government of Alberta",
+        "url": "https://open.alberta.ca/dataset/7714457c-7527-443a-a7db-dd8c1c8ead86/resource/3d001693-e3c4-47ac-824c-604440df2eb0/download/goa-annual-report-2025-2026.pdf#page=14",
+        "locator": "Historical Fiscal Summary, basic and advanced education row; printed p. 12 (PDF p. 14), 2025-26 actual column. Audit cross-check for 2025-26: Consolidated Statement of Operations, printed p. 26 (PDF p. 28).",
+        "date": "2026-10-16",
+        "date_kind": "release",
+        "sha256": null,
+        "retained_path": null
+      }
+    },
+    {
+      "series": "population_fiscal_mean",
+      "period": "2018-19",
+      "value": 4301173.25,
+      "unit": "persons",
+      "status": "estimate",
+      "source": {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901",
+        "locator": "Table 17-10-0009-01, Alberta v15; mean of April, July, October 2018 and January 2019.",
+        "date": "2026-06-17",
+        "date_kind": "release",
+        "sha256": "849a57df96cd7af3223665bf816d2843c2af878277066218fff2f821e093f0bd",
+        "retained_path": "data/raw/shared/population-17100009-archive/17100009.csv"
+      }
+    },
+    {
+      "series": "population_fiscal_mean",
+      "period": "2025-26",
+      "value": 5035320.75,
+      "unit": "persons",
+      "status": "estimate",
+      "source": {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901",
+        "locator": "Table 17-10-0009-01, Alberta v15; mean of April, July, October 2025 and January 2026.",
+        "date": "2026-09-23",
+        "date_kind": "release",
+        "sha256": "5186cb07519977734f518d68d5d486005679abd7cb4c6c818f15a5a9f14bd7e9",
+        "retained_path": "docs/research/migration/17100009-alberta.csv"
+      }
+    },
+    {
+      "series": "cpi_fiscal_mean",
+      "period": "2018-19",
+      "value": 141.225,
+      "unit": "CPI index (2002=100)",
+      "status": "published",
+      "source": {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+        "locator": "Table 18-10-0004-01, Alberta all-items vector v41692327; arithmetic mean of April 2018–March 2019.",
+        "date": "2026-09-14",
+        "date_kind": "release",
+        "sha256": "7161901be7499a7cb639c91e78a97108408b574fbbeb1d1e4d7d7be16b4856dd",
+        "retained_path": "data/latest/alberta_monthly_cpi.csv"
+      }
+    },
+    {
+      "series": "cpi_fiscal_mean",
+      "period": "2025-26",
+      "value": 173.05,
+      "unit": "CPI index (2002=100)",
+      "status": "published",
+      "source": {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+        "locator": "Table 18-10-0004-01, Alberta all-items vector v41692327; arithmetic mean of April 2025–March 2026.",
+        "date": "2026-09-14",
+        "date_kind": "release",
+        "sha256": "7161901be7499a7cb639c91e78a97108408b574fbbeb1d1e4d7d7be16b4856dd",
+        "retained_path": "data/latest/alberta_monthly_cpi.csv"
+      }
+    },
+    {
+      "series": "cpi_school_mean",
+      "period": "2024-25",
+      "value": 171.1,
+      "unit": "CPI index (2002=100)",
+      "status": "published",
+      "source": {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+        "locator": "Table 18-10-0004-01, Alberta all-items vector v41692327; arithmetic mean of September 2024–August 2025.",
+        "date": "2026-09-14",
+        "date_kind": "release",
+        "sha256": "7161901be7499a7cb639c91e78a97108408b574fbbeb1d1e4d7d7be16b4856dd",
+        "retained_path": "data/latest/alberta_monthly_cpi.csv"
+      }
+    },
+    {
+      "series": "cpi_school_mean",
+      "period": "2025-26",
+      "value": 175.6833333333333,
+      "unit": "CPI index (2002=100)",
+      "status": "published",
+      "source": {
+        "publisher": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+        "locator": "Table 18-10-0004-01, Alberta all-items vector v41692327; arithmetic mean of September 2025–August 2026.",
+        "date": "2026-09-14",
+        "date_kind": "release",
+        "sha256": "7161901be7499a7cb639c91e78a97108408b574fbbeb1d1e4d7d7be16b4856dd",
+        "retained_path": "data/latest/alberta_monthly_cpi.csv"
+      }
+    },
+    {
+      "series": "school_operating_allocation",
+      "period": "2024-25",
+      "value": 7716613874,
+      "unit": "CAD",
+      "status": "revised_allocation",
+      "source": {
+        "publisher": "Government of Alberta",
+        "url": "https://www.alberta.ca/system/files/educ-budget-2025-projected-operational-funding-school-jurisdictions.pdf",
+        "locator": "Schedule PDF pp. 2–3, Public Total less two Lloydminster authority rows (7,758,866,914 − 24,656,179 − 17,596,861).",
+        "date": "2025-09-16",
+        "date_kind": "schedule_date",
+        "sha256": "b32cac6feeccabfff0edbf0b3fb5075419191600720640ac32084694fa476be3",
+        "retained_path": "data/raw/current/operational-2025.pdf"
+      }
+    },
+    {
+      "series": "school_operating_allocation",
+      "period": "2025-26",
+      "value": 8361644972,
+      "unit": "CAD",
+      "status": "revised_allocation",
+      "source": {
+        "publisher": "Government of Alberta",
+        "url": "https://www.alberta.ca/system/files/ecc-projected-operational-funding-school-authorities.pdf",
+        "locator": "Schedule PDF pp. 2–3, Public Total less two Lloydminster authority rows (8,406,884,442 − 25,733,439 − 19,506,031).",
+        "date": "2026-05-13",
+        "date_kind": "schedule_date",
+        "sha256": "e68e9d5c5bb2433266ec51e53aa840ddb4766919aa6250adbc69dc00c4a909e7",
+        "retained_path": "data/raw/current/operational-2026.pdf"
+      }
+    },
+    {
+      "series": "matched_school_enrolment",
+      "period": "2024-25",
+      "value": 748521,
+      "unit": "students",
+      "status": "final",
+      "source": {
+        "publisher": "Government of Alberta",
+        "url": "https://open.alberta.ca/dataset/ccbcf0fb-615e-44a0-b7ec-681e2ea4e1e7/resource/5ef019ed-2cfe-4b6b-ad82-71b441985855/download/ecc-authority-enrolment-data-2024-2025.xlsx",
+        "locator": "Authority and grade XLSX, Total column: sum public, separate, francophone and charter; subtract authority IDs 3170 and 4870 (754,226 − 2,942 − 2,763).",
+        "date": "2026-02-05",
+        "date_kind": "catalogue_upload",
+        "sha256": "f28efe98d7837c6336dfdbc1282cbff7fdadf0a3fdad1aa8472a0a8c96e020a3",
+        "retained_path": "data/raw/k12/ecc-authority-enrolment-data-2024-2025.xlsx"
+      }
+    },
+    {
+      "series": "matched_school_enrolment",
+      "period": "2025-26",
+      "value": 754896,
+      "unit": "students",
+      "status": "preliminary",
+      "source": {
+        "publisher": "Government of Alberta",
+        "url": "https://open.alberta.ca/dataset/ccbcf0fb-615e-44a0-b7ec-681e2ea4e1e7/resource/b0f4a68f-9233-45a7-9105-d61492fa123b/download/ecc-authority-enrolment-data-2025-2026.xlsx",
+        "locator": "Updated authority and grade XLSX, Total column: public, separate, francophone and charter less authority IDs 3170 and 4870 (760,701 − 3,073 − 2,732).",
+        "date": "2026-10-16",
+        "date_kind": "catalogue_upload",
+        "sha256": "ccd336bdd7849a1d9ae20c61e821e9b782f8c477f421df5bf6ec41f53d1d3bec",
+        "retained_path": null
+      }
+    }
+  ],
+  "review_cases": {
+    "enrolment-refresh": [
+      {
+        "series": "matched_school_enrolment",
+        "period": "2025-26",
+        "value": 754896,
+        "unit": "students",
+        "status": "preliminary",
+        "source": {
+          "publisher": "Government of Alberta",
+          "url": "https://open.alberta.ca/dataset/ccbcf0fb-615e-44a0-b7ec-681e2ea4e1e7/resource/b0f4a68f-9233-45a7-9105-d61492fa123b/download/ecc-authority-enrolment-data-2025-2026.xlsx",
+          "locator": "Updated authority and grade XLSX, Total column: public, separate, francophone and charter less authority IDs 3170 and 4870 (760,701 − 3,073 − 2,732).",
+          "date": "2026-10-16",
+          "date_kind": "catalogue_upload",
+          "sha256": "ccd336bdd7849a1d9ae20c61e821e9b782f8c477f421df5bf6ec41f53d1d3bec",
+          "retained_path": null
+        }
+      }
+    ],
+    "forecast-substitution": [
+      {
+        "series": "education_expense",
+        "period": "2025-26",
+        "value": 18478,
+        "unit": "CAD millions",
+        "status": "forecast",
+        "source": {
+          "publisher": "Government of Alberta",
+          "url": "https://open.alberta.ca/dataset/3393a7b5-07bf-4b9f-8aaf-a6d89273297b/resource/58a8d024-398f-482e-b1c2-81a754a97253/download/budget-2026-fiscal-plan-2026-29.pdf#page=165",
+          "locator": "Budget 2026 Fiscal Plan, Historical Fiscal Summary, basic and advanced education row, 2025-26 forecast column (PDF p. 165).",
+          "date": "2026-02-26",
+          "date_kind": "release",
+          "sha256": null,
+          "retained_path": null
+        }
+      }
+    ]
+  },
+  "historical_enrolment": {
+    "series": "matched_school_enrolment",
+    "period": "2025-26",
+    "value": 754880,
+    "unit": "students",
+    "status": "preliminary",
+    "source": {
+      "publisher": "Government of Alberta",
+      "url": "https://open.alberta.ca/dataset/ccbcf0fb-615e-44a0-b7ec-681e2ea4e1e7/resource/a8c9817d-b432-4c04-9824-99fa02e98643/download/ecc-preliminary-authority-enrolment-data-2025-2026.xlsx",
+      "locator": "Archived preliminary authority and grade XLSX, Total column: sum the four authority sectors and exclude IDs 3170 and 4870 (760,687 − 3,073 − 2,734).",
+      "date": "2026-02-05",
+      "date_kind": "catalogue_upload",
+      "sha256": "46f41daa0da83b37802ec552c79fa956d2c6d0005e5afcadfd318cca4025c1e8",
+      "retained_path": "data/raw/k12/ecc-preliminary-authority-enrolment-data-2025-2026.xlsx"
+    }
+  }
+}
