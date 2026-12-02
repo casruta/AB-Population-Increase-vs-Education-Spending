@@ -1,0 +1,40 @@
+{
+  "claim": "Percent change in Alberta's inflation-adjusted education expenses per resident",
+  "scope": "Alberta provincial expenses for basic and advanced education; fiscal years April to March",
+  "units": "Percent change, rounded to one decimal place",
+  "denominator": "Mean of four Alberta population observations (April, July, October, following January)",
+  "method": "100 * ((latest expense / latest population / latest CPI) / (baseline expense / baseline population / baseline CPI) - 1). The common 2025-dollar CPI multiplier cancels in the ratio.",
+  "sources": {
+    "education_actual_cad_millions": {
+      "url": "https://open.alberta.ca/dataset/7714457c-7527-443a-a7db-dd8c1c8ead86/resource/3d001693-e3c4-47ac-824c-604440df2eb0/download/goa-annual-report-2025-2026.pdf#page=14",
+      "locator": "Government of Alberta Annual Report 2025–26, printed p. 12 (PDF p. 14), historical fiscal summary, basic and advanced education expense row",
+      "units": "CAD millions",
+      "status": "Reported actuals; Alberta cautions about historical accounting-policy changes"
+    },
+    "average_population": {
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901",
+      "locator": "Statistics Canada table 17-10-0009-01, Alberta vector v15; mean of April, July, October and following January",
+      "units": "Persons",
+      "status": "Quarterly estimates from the repository's retained snapshots; subject to revision"
+    },
+    "fiscal_cpi": {
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+      "locator": "Statistics Canada table 18-10-0004-01, Alberta all-items vector v41692327; mean of the 12 April–March observations",
+      "units": "Index, 2002 = 100",
+      "status": "Published monthly observations from the repository's retained snapshot"
+    }
+  },
+  "baseline": {
+    "period": "2018–19",
+    "education_actual_cad_millions": 14848,
+    "average_population": 4301173.25,
+    "fiscal_cpi": 141.225
+  },
+  "latest": {
+    "period": "2025–26",
+    "education_actual_cad_millions": 18200,
+    "average_population": 5035320.75,
+    "fiscal_cpi": 173.05
+  },
+  "published_percent_change": -14.6
+}
