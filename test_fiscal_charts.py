@@ -5,9 +5,14 @@ import re
 import unittest
 from urllib.parse import urlsplit
 
+from matplotlib.colors import to_hex, to_rgb
 import pandas as pd
 
-from fiscal_charts import _complete_average, _spending_figure, load_fiscal_expenses, load_population_components
+from fiscal_charts import (
+    CHART_BG, CHART_BLUE, CHART_GOLD, CHART_MUTED, CHART_TEAL, CHART_TEXT,
+    _complete_average, _population_figure, _spending_figure,
+    load_fiscal_expenses, load_population_components,
+)
 from report_analysis import ROOT
 
 
@@ -38,6 +43,21 @@ class FiscalChartTests(unittest.TestCase):
         self.assertEqual(list(ax.lines[0].get_ydata()), list(fiscal.education_2025_dollars_per_resident))
         self.assertEqual([label.get_text() for label in ax.texts], ["$4,209", "$3,597"])
         self.assertIn("14.6% below 2018–19", [label.get_text() for label in fig.texts])
+
+    def test_public_charts_share_a_legible_dark_theme(self):
+        def luminance(colour):
+            channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
+                        for c in to_rgb(colour)]
+            return sum(k * c for k, c in zip((.2126, .7152, .0722), channels))
+
+        for colour in (CHART_TEXT, CHART_MUTED, CHART_TEAL, CHART_BLUE, CHART_GOLD):
+            self.assertGreaterEqual((luminance(colour) + .05) / (luminance(CHART_BG) + .05), 4.5)
+        for fig in (_spending_figure(load_fiscal_expenses()), _population_figure(load_population_components())):
+            ax = fig.axes[0]
+            self.assertEqual(to_hex(fig.get_facecolor()), CHART_BG)
+            self.assertEqual(to_hex(ax.get_facecolor()), CHART_BG)
+            self.assertEqual(to_hex(fig.texts[0].get_color()), CHART_TEXT)
+            self.assertTrue(all(to_hex(t.get_color()) == CHART_MUTED for t in ax.get_xticklabels()))
 
     def assert_real_spending_headline(self, markdown, index_change):
         summary = markdown.partition("## Executive summary\n")[2].partition("\n## ")[0]
