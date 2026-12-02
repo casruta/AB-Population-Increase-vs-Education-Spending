@@ -12,10 +12,14 @@ class CurrentReportTests(unittest.TestCase):
     def test_matched_scope_and_no_forecast_denominator(self):
         hist, latest, cpi = report.load_current_data()
         self.assertEqual(latest.operational_allocation_cad.tolist(), [7716613874, 8361644972, 8896073124])
-        self.assertEqual(latest.enrolment_headcount.iloc[:2].tolist(), [748521, 754880])
+        self.assertEqual(latest.enrolment_headcount.iloc[:2].tolist(), [748521, 754896])
+        refreshed = latest.iloc[1]
+        self.assertEqual(refreshed.enrolment_status, 'Preliminary')
+        self.assertEqual(refreshed.lloydminster_headcount_by_authority, {'3170': 3073, '4870': 2732})
+        self.assertEqual(refreshed.lloydminster_headcount, sum(refreshed.lloydminster_headcount_by_authority.values()))
         self.assertTrue(pd.isna(latest.allocation_per_student_cad.iloc[2]))
         self.assertTrue(pd.isna(latest.real_2025_per_student.iloc[2]))
-        self.assertAlmostEqual(latest.allocation_per_student_cad.iloc[1], 11076.787001907587)
+        self.assertAlmostEqual(latest.allocation_per_student_cad.iloc[1], 11076.55222971111252410928128)
         old = hist[hist.year <= 2021]
         self.assertAlmostEqual(old.real_2025_per_student.iloc[-1]/old.real_2025_per_student.iloc[0]-1, -0.12381098205796427)
         self.assertTrue((cpi.months == 12).all())
@@ -65,7 +69,7 @@ class CurrentReportTests(unittest.TestCase):
     def test_outputs_and_headline_arithmetic(self):
         with tempfile.TemporaryDirectory() as directory:
             headline = report.build_current_report(directory)
-            self.assertAlmostEqual(headline['current_real_change'], 0.04643069635463304, places=10)
+            self.assertAlmostEqual(headline['current_real_change'], 0.046408517284745573502041737, places=10)
             self.assertAlmostEqual(headline['broad2026_per_resident'], 19388000000/5057077)
             for name in ['historical_spending.png', 'historical_spending.svg', 'recent_funding.png', 'recent_funding.svg', 'education_evidence.csv', 'school_year_cpi.csv']:
                 self.assertGreater((Path(directory)/('plots' if name.endswith(('.png', '.svg')) else 'budget_data')/name).stat().st_size, 100)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope_note": "Retained publications and normalized inputs at the audit baseline. Review cases do not replace them. SHA-256 refers to the listed retained file, or to the official download if no local copy is listed. Null means unrecorded; it is not a comparison wildcard.",
+  "scope_note": "Retained publications and normalized inputs at the publication baseline. Review cases do not replace them. SHA-256 refers to the listed retained file, or to the official download if no local copy is listed. Null means unrecorded; it is not a comparison wildcard.",
   "retained": [
     {
       "series": "education_expense",
@@ -181,17 +181,17 @@
     {
       "series": "matched_school_enrolment",
       "period": "2025-26",
-      "value": 754880,
+      "value": 754896,
       "unit": "students",
       "status": "preliminary",
       "source": {
         "publisher": "Government of Alberta",
-        "url": "https://open.alberta.ca/dataset/ccbcf0fb-615e-44a0-b7ec-681e2ea4e1e7/resource/a8c9817d-b432-4c04-9824-99fa02e98643/download/ecc-preliminary-authority-enrolment-data-2025-2026.xlsx",
-        "locator": "Archived preliminary authority and grade XLSX, Total column: sum the four authority sectors and exclude IDs 3170 and 4870 (760,687 − 3,073 − 2,734).",
-        "date": "2026-02-05",
+        "url": "https://open.alberta.ca/dataset/ccbcf0fb-615e-44a0-b7ec-681e2ea4e1e7/resource/b0f4a68f-9233-45a7-9105-d61492fa123b/download/ecc-authority-enrolment-data-2025-2026.xlsx",
+        "locator": "Updated authority and grade XLSX, Total column: public, separate, francophone and charter less authority IDs 3170 and 4870 (760,701 − 3,073 − 2,732).",
+        "date": "2026-10-16",
         "date_kind": "catalogue_upload",
-        "sha256": "46f41daa0da83b37802ec552c79fa956d2c6d0005e5afcadfd318cca4025c1e8",
-        "retained_path": "data/raw/k12/ecc-preliminary-authority-enrolment-data-2025-2026.xlsx"
+        "sha256": "ccd336bdd7849a1d9ae20c61e821e9b782f8c477f421df5bf6ec41f53d1d3bec",
+        "retained_path": null
       }
     }
   ],
@@ -232,5 +232,21 @@
         }
       }
     ]
+  },
+  "historical_enrolment": {
+    "series": "matched_school_enrolment",
+    "period": "2025-26",
+    "value": 754880,
+    "unit": "students",
+    "status": "preliminary",
+    "source": {
+      "publisher": "Government of Alberta",
+      "url": "https://open.alberta.ca/dataset/ccbcf0fb-615e-44a0-b7ec-681e2ea4e1e7/resource/a8c9817d-b432-4c04-9824-99fa02e98643/download/ecc-preliminary-authority-enrolment-data-2025-2026.xlsx",
+      "locator": "Archived preliminary authority and grade XLSX, Total column: sum the four authority sectors and exclude IDs 3170 and 4870 (760,687 − 3,073 − 2,734).",
+      "date": "2026-02-05",
+      "date_kind": "catalogue_upload",
+      "sha256": "46f41daa0da83b37802ec552c79fa956d2c6d0005e5afcadfd318cca4025c1e8",
+      "retained_path": "data/raw/k12/ecc-preliminary-authority-enrolment-data-2025-2026.xlsx"
+    }
   }
 }

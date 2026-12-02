@@ -21,10 +21,27 @@ class SourceRefreshTests(unittest.TestCase):
         self.assertEqual(compare(self.retained, self.retained), [])
 
     def test_enrolment_drift_reports_value_and_source_vintage(self):
-        changes = compare(self.retained, self.case("enrolment-refresh"))
+        baseline = [
+            self.manifest["historical_enrolment"]
+            if record["series"] == "matched_school_enrolment" and record["period"] == "2025-26"
+            else record for record in self.retained
+        ]
+        changes = compare(baseline, self.case("enrolment-refresh"))
         self.assertIn("matched_school_enrolment 2025-26: 754880 -> 754896 students", changes)
         self.assertTrue(any("2026-02-05" in row and "2026-10-16" in row for row in changes))
         self.assertTrue(any("sha256" in row for row in changes))
+
+    def test_current_enrolment_matches_publication_inputs(self):
+        path = MANIFEST.parents[2] / "data/latest/school_funding_inputs.json"
+        data = next(row for row in json.loads(path.read_text(encoding="utf-8")) if row["year"] == 2025)
+        current = next(row for row in self.retained
+                       if row["series"] == "matched_school_enrolment" and row["period"] == "2025-26")
+        self.assertEqual(current["value"], data["public_headcount"] - data["lloydminster_headcount"])
+        self.assertEqual(current["status"], data["enrolment_status"].lower())
+        self.assertEqual(current["source"]["sha256"], data["enrolment_workbook_sha256"])
+        self.assertEqual(current["source"]["date"], data["enrolment_catalogue_date"])
+        self.assertEqual(current["source"]["url"], data["enrolment_workbook_url"])
+        self.assertEqual(compare(self.retained, self.case("enrolment-refresh")), [])
 
     def test_forecast_cannot_replace_actual(self):
         with self.assertRaisesRegex(ValueError, "rejected status 'forecast'.*actual"):

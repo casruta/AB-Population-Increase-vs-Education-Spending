@@ -109,7 +109,16 @@ def main(argv=None):
             raise ValueError("unsupported provenance schema version")
         candidate = (json.loads(args.candidate.read_text(encoding="utf-8")) if args.candidate
                      else manifest["review_cases"][args.case])
-        changes = compare(manifest["retained"], candidate)
+        retained = manifest["retained"]
+        if args.case == "enrolment-refresh":
+            historical = manifest["historical_enrolment"]
+            # Replay the reviewed revision without treating the old value as current.
+            retained = [
+                historical if (record["series"], record["period"]) ==
+                (historical["series"], historical["period"]) else record
+                for record in retained
+            ]
+        changes = compare(retained, candidate)
     except (OSError, KeyError, TypeError, ValueError) as exc:
         print(f"Comparison rejected: {exc}", file=sys.stderr)
         return 2
