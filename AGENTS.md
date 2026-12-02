@@ -18,3 +18,10 @@
   ```
 
 - Check that affected figures agree across the report, charts, and CSVs. In the change summary, cite the official sources, report the verified results, and state what could not be verified.
+
+## Bounded fix-and-test loop
+
+- After an authorized edit, run the relevant checks. If a check fails, read the failure and fix only the smallest issue that is within scope and supported by verified evidence. For example, correct a prose typo only after confirming the figure against the evidence record and the chart calculation.
+- Rerun the failing check after each fix. Allow at most two corrective attempts per task; when the targeted check passes, run the applicable full validation before handing back the change.
+- Stop immediately if an official source is missing, sources or inputs disagree, the fix would require changing data or methodology outside the approved scope, or a test would have to be weakened or bypassed. Report the failure and the evidence needed to resolve it. Do not silently revise inputs, weaken a test, or merge to make a check pass.
+- The [headline evidence record](docs/research/headline_evidence.json) covers the real education expense change per resident. Automated checks compare it with retained inputs; a human reviewer must confirm changed source values or methodology against the original government publications before merge. A passing check alone is not source verification.
