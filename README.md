@@ -37,7 +37,7 @@ These comparisons cover public, separate, francophone and charter authorities, i
 ## How the public claims hold up
 
 - **“Record investment in education.”** Budget 2026 planned **$10.755 billion** for school operations excluding child care, **7.2%** above the prior-year forecast used at tabling. That supports the nominal increase. The full-year 2026–27 actual and real expense per pupil are still pending. [Government announcement][announcement] · [Budget 2026, pp. 78–79][budget]
-- **“Bottom of the national list for per-student funding.”** The Alberta Teachers’ Association was referring to **2022–23 school-board operating expense**. Fraser Institute’s analysis also ranks Alberta last of ten provinces for operating spending per public-school pupil in **2023–24**. Alberta ranks second-lowest with capital included. [ATA statement][ata] · [Fraser Institute, Tables 5–6][fraser]
+- **“Bottom of the national list for per-student funding.”** The Alberta Teachers’ Association’s claim refers to **2022–23 school-board operating spending per student**, not provincial budget allocations. This report does not assign a more recent rank. A comparable rank needs matched public-school spending and enrolment coverage, a common reference year, and consistent treatment of capital. Statistics Canada cautions that funding structures and fiscal periods differ across provinces and notes that some of Newfoundland and Labrador’s 2023–24 school-board data were estimated. [ATA statement][ata] · [Statistics Canada comparability note][school-board-comparability]
 - **Funding can lag in growing boards.** Calgary’s board says the old grant formula “causes funded enrolment to lag actual enrolment for growing school divisions.” Starting in 2025–26, most grants use **30% of the current school year’s estimate and 70% of the next school year’s projected enrolment**. Calgary reported a modest effect on its bottom line after a separate growth grant ended. Publishing actual and funded enrolment and the date of each adjustment by board would show where gaps persist. [Calgary Board of Education, Appendix I][cbe] · [Alberta funding model][funding-model]
 
 ## Sources and reproduction
@@ -69,7 +69,7 @@ Read [AGENTS.md](AGENTS.md) before editing. It sets the project’s sourcing and
 [announcement]: https://www.alberta.ca/whats-new-this-school-year
 [budget]: https://open.alberta.ca/dataset/3393a7b5-07bf-4b9f-8aaf-a6d89273297b/resource/58a8d024-398f-482e-b1c2-81a754a97253/download/budget-2026-fiscal-plan-2026-29.pdf#page=81
 [ata]: https://teachers.ab.ca/news/alberta-student-funding-still-least-canada
-[fraser]: https://www.fraserinstitute.org/sites/default/files/2026-09/education-spending-public-schools-canada-2026.pdf#page=22
+[school-board-comparability]: https://www150.statcan.gc.ca/n1/daily-quotidien/260203/dq260203a-eng.htm
 [cbe]: https://www.cbe.ab.ca/documents/85969496-9606-49d0-8b3b-5e69aa5e34c2/Financial-Results-2024-25.pdf?fingerprint=ppb20260507070721#page=20
 [funding-model]: https://www.alberta.ca/k-to-12-education-funding-model
 [quarterly-pop]: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901
