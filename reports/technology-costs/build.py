@@ -65,8 +65,8 @@ for row in (hist0, hist1, all0, all1):
     real = float(row["amount_cad"]) / float(row["students"]) * 172.2 / float(row["cpi_school_year"])
     assert abs(real - float(row["real_2025_per_student"])) < .005
 
-bg, panel, line = "#0D1117", "#161B22", "#303C49"
-ink, muted, aqua, amber = "#F0F6FC", "#BBC8D5", "#75E0D3", "#FFCC85"
+bg, panel, line = "#FFFFFF", "#F3F6F8", "#80909C"
+ink, muted, aqua, amber = "#15212B", "#485665", "#00685E", "#8F4415"
 W, H, L = 612, 792, 52
 CW = W - 2*L
 c = canvas.Canvas(str(OUT), pagesize=(W, H), pageCompression=1, invariant=1)
