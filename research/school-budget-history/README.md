@@ -10,6 +10,14 @@ about all school funding, actual expenditures or funding per student.
 [Original budget records and PDF locations](budget-source.csv) ·
 [Monthly CPI inputs](alberta-cpi-monthly.csv)
 
+## Annual visual comparison
+
+![Two-panel chart comparing annual budget growth with Alberta CPI and showing the resulting inflation-adjusted change. Fourteen of the 20 completed years beat inflation.](school-budget-inflation.svg)
+
+The gold bars mark years when the vote rose in dollars but fell after inflation.
+The last year has no real-change bar because full-year CPI is not available.
+[Chart-ready CSV](chart-data.csv) · [Matplotlib script](chart.py)
+
 ## Examples
 
 - **2022–23:** The vote rose **2.87%**, from $4.353B to $4.479B. Alberta
@@ -93,5 +101,6 @@ Both the current estimate and comparable prior budget were also verified
 against the sum of the numbered operating elements on each cited page.
 
 Run `python research/school-budget-history/build.py` (standard library only)
-to regenerate the annual file. All funding figures in the output are CAD
+to regenerate the annual file. Then run `python research/school-budget-history/chart.py`
+with Matplotlib installed to regenerate the chart and its clean input CSV. All funding figures in the output are CAD
 millions and percentage columns are in percentage units.
