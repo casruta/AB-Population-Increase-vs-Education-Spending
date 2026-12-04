@@ -1,8 +1,8 @@
-# Alberta schools and the risk of higher tech costs
+# Did real school funding fall in Alberta?
 
-A public brief using the repository's existing education evidence plus official
-procurement, licensing and exchange-rate sources. It separates actual expenses
-from allocations, and documented procurement from an unmeasured cost hypothesis.
+A white-page public brief testing the year-by-year funding claim. It compares
+historical provincial revenue excluding capital and recent revised operating
+allocations separately, with nominal, real and real per-student figures.
 
 Open [the PDF](alberta-school-technology-costs.pdf). To regenerate it, install
 Python 3, ReportLab and the Liberation Sans TrueType fonts, then run from the
