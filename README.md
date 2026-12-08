@@ -14,7 +14,7 @@ Revised provincial school operating allocations rose **4.6% per pupil after infl
 
 Education spending fell from **$4,209 per resident in 2018–19 to $3,597 in 2025–26**, measured in 2025 dollars. Over the same period, Alberta’s fiscal-year population rose 17.1% and consumer prices rose 22.5%. Maintaining the same purchasing power per resident would have required a 43.45% increase in spending in current dollars. The province cautions that its historical figures are “not strictly comparable due to numerous accounting policy changes over time.” [Provincial fiscal summary][accounts] · [Chart values and calculations (CSV)](budget_data/education_per_resident.csv) · [Download chart (SVG)](plots/education_expense_per_resident.svg)
 
-Statistics Canada measures primary and secondary education spending across Alberta’s provincial and local governments, excluding fixed-asset purchases and depreciation. In 2025 dollars, the series works out to **$2,529 per resident in reference year 2018** and a preliminary **$1,998 in 2025**. [Statistics Canada spending data][statcan-finance] · [Scope and fiscal-year convention][finance-notes]
+Statistics Canada measures primary and secondary education spending across Alberta’s provincial and local governments, excluding fixed-asset purchases and depreciation. In 2025 dollars, the series works out to **\$2,529 per resident in reference year 2018** and a preliminary **\$1,998 in 2025**. [Statistics Canada spending data][statcan-finance] · [Scope and fiscal-year convention][finance-notes]
 
 ## Population growth
 
