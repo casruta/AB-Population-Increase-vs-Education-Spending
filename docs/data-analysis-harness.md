@@ -30,6 +30,20 @@ Use this short approval brief:
 - For charts published in a GitHub README or a dark-themed site, use a shared dark canvas and matching plot area; avoid white backgrounds. Use one sans-serif font, consistent title/label sizes, ample margins, discreet gridlines and a limited palette. Keep ordinary text at 4.5:1 contrast or higher and essential marks at 3:1 or higher against adjacent backgrounds. Distinguish series with patterns, shapes, or labels as well as colour. Inspect the actual static exports at normal and narrow display widths before publishing; use the repository's theme tokens rather than inheriting renderer defaults.
 - Keep the analytical data separate from styling. Use the repository's documented build and existing tests. Where applicable, verify that coverage, labels, source fields, and values agree across outputs, then inspect the rendered result at its intended reading size.
 
+### Writing and editorial style
+
+Open a public report, brief or README with the research question, scope and main finding. Give a reader from another field enough context to understand the finding on its own.
+
+- Keep the author's wording where it is clear and accurate. Preserve material qualifications. Verify factual claims against the analysis code, data and official sources. Flag unresolved claims during review.
+- Use short noun-phrase headings, active voice and familiar verbs. Name the actor or measure. Use one term per concept and explain specialist terms at first use.
+- State each finding directly and use each example once. Cut filler, decorative elements and sentences that merely announce or repeat a point. Prefer commas or periods to em dashes.
+- Specify what each number measures. Give the relevant period, units, denominator, comparison basis and data status. Put material caveats and source references beside the claims, tables or figures they support.
+- Explain findings in prose and use tables for exact comparisons or lookups. Generate figures that show numbers from data in code. Give figures concise alt text and link to the source and plotted values.
+
+Before handing off, compare the edit with the original for missing findings, qualifications or citations. Check that numbers agree with the retained evidence and that the rendered document and its links work.
+
+Adapted from the [Velocity White Papers Volume Two style guide](https://github.com/GovAlta/THE-VELOCITY-WHITE-PAPERS/blob/ab4ce6dea46b9a02c065391797e9ffeefcd1446d/style-guide/01-style-guide.md).
+
 ## 4. Review and hand off
 
 - Fix only authorized, evidence-backed issues. Rerun the failing check after each fix, with at most two corrective attempts. Stop if evidence is missing or conflicting, or the fix would require an unapproved change to inputs or methodology or a weaker test.
